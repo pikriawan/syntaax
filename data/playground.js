@@ -10,10 +10,10 @@ export async function list() {
 
     const playgrounds = await sql`
         SELECT id, name, created_at, updated_at
-        FROM playgrounds
+        FROM playground
         WHERE user_id = (
             SELECT id
-            FROM users
+            FROM "user"
             WHERE id = ${user.id}
         )
         ORDER BY updated_at DESC;
@@ -32,11 +32,11 @@ export async function get(id) {
     try {
         const playgrounds = await sql`
             SELECT id, name, created_at, updated_at
-            FROM playgrounds
+            FROM playground
             WHERE id = ${id}
             AND user_id = (
                 SELECT id
-                FROM users
+                FROM "user"
                 WHERE id = ${user.id}
             );
         `;

@@ -1,9 +1,9 @@
 "use client";
 
 import { LogOut } from "lucide-react";
-import { signOut } from "next-auth/react";
 import { useState } from "react";
 import Button from "./ui/button";
+import { signOut } from "@/actions/auth";
 import { cn } from "@/lib/utils";
 
 export default function SignoutButton({ className, disabled, ...props }) {
@@ -13,7 +13,7 @@ export default function SignoutButton({ className, disabled, ...props }) {
         <Button
             onClick={async () => {
                 setPending(true);
-                await signOut({ redirectTo: "/" });
+                await signOut();
             }}
             className={cn("flex justify-center items-center gap-2", className)}
             color="danger"

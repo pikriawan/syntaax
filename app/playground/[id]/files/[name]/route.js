@@ -7,7 +7,7 @@ export async function GET(req, { params }) {
 
     const exists = (await sql`
         SELECT
-        FROM playgrounds
+        FROM playground
         WHERE id = ${id};
     `).length !== 0;
 
@@ -23,21 +23,21 @@ export async function GET(req, { params }) {
         case "index.html":
             data = (await sql`
                 SELECT html
-                FROM playgrounds
+                FROM playground
                 WHERE id = ${id};
             `)[0].html;
             break;
         case "style.css":
             data = (await sql`
                 SELECT css
-                FROM playgrounds
+                FROM playground
                 WHERE id = ${id};
             `)[0].css;
             break;
         case "script.js":
             data = (await sql`
                 SELECT js
-                FROM playgrounds
+                FROM playground
                 WHERE id = ${id};
             `)[0].js;
             break;

@@ -31,7 +31,7 @@ export async function create(formData) {
 
     const exists = (await sql`
         SELECT
-        FROM playgrounds
+        FROM playground
         WHERE name = ${rawData.name}
         AND user_id = ${user.id};
     `).length !== 0;
@@ -60,7 +60,7 @@ export async function create(formData) {
     const js = "";
 
     const id = (await sql`
-        INSERT INTO playgrounds(name, user_id, html, css, js)
+        INSERT INTO playground(name, user_id, html, css, js)
         VALUES(${rawData.name}, ${user.id}, ${html}, ${css}, ${js})
         RETURNING id;
     `)[0].id;
@@ -93,7 +93,7 @@ export async function editMetadata(formData) {
 
     const exists = (await sql`
         SELECT
-        FROM playgrounds
+        FROM playground
         WHERE id = ${rawData.id}
         AND user_id = ${user.id};
     `).length !== 0;
@@ -108,7 +108,7 @@ export async function editMetadata(formData) {
 
     const nameExists = (await sql`
         SELECT
-        FROM playgrounds
+        FROM playground
         WHERE name = ${rawData.name}
         AND user_id = ${user.id};
     `).length !== 0;
@@ -124,7 +124,7 @@ export async function editMetadata(formData) {
     }
 
     await sql`
-        UPDATE playgrounds
+        UPDATE playground
         SET name = ${rawData.name}, updated_at = CURRENT_TIMESTAMP
         WHERE id = ${rawData.id};
     `;
@@ -153,7 +153,7 @@ export async function editFile(formData) {
 
     const exists = (await sql`
         SELECT
-        FROM playgrounds
+        FROM playground
         WHERE id = ${rawData.id}
         AND user_id = ${user.id};
     `).length !== 0;
@@ -169,7 +169,7 @@ export async function editFile(formData) {
     switch (rawData.file) {
         case "index.html":
             await sql`
-                UPDATE playgrounds
+                UPDATE playground
                 SET html = ${rawData.data}
                 WHERE id = ${rawData.id}
                 AND user_id = ${user.id};
@@ -177,7 +177,7 @@ export async function editFile(formData) {
             break;
         case "style.css":
             await sql`
-                UPDATE playgrounds
+                UPDATE playground
                 SET css = ${rawData.data}
                 WHERE id = ${rawData.id}
                 AND user_id = ${user.id};
@@ -185,7 +185,7 @@ export async function editFile(formData) {
             break;
         case "script.js":
             await sql`
-                UPDATE playgrounds
+                UPDATE playground
                 SET js = ${rawData.data}
                 WHERE id = ${rawData.id}
                 AND user_id = ${user.id};
@@ -214,7 +214,7 @@ export async function updateTimestamp(formData) {
 
     const exists = (await sql`
         SELECT
-        FROM playgrounds
+        FROM playground
         WHERE id = ${rawData.id}
         AND user_id = ${user.id};
     `).length !== 0;
@@ -228,7 +228,7 @@ export async function updateTimestamp(formData) {
     }
 
     await sql`
-        UPDATE playgrounds
+        UPDATE playground
         SET updated_at = CURRENT_TIMESTAMP
         WHERE id = ${rawData.id};
     `;
@@ -255,7 +255,7 @@ export async function del(formData) {
 
     const existingPlayground = (await sql`
         SELECT id
-        FROM playgrounds
+        FROM playground
         WHERE id = ${rawData.id}
         AND user_id = ${user.id};
     `)[0];
@@ -270,7 +270,7 @@ export async function del(formData) {
 
     await sql`
         DELETE
-        FROM playgrounds
+        FROM playground
         WHERE id = ${rawData.id};
     `;
 

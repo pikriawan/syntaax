@@ -1,9 +1,9 @@
 "use client";
 
-import { signIn } from "next-auth/react";
 import { useState } from "react";
 import GoogleIcon from "./icons/google-icon";
 import Button from "./ui/button";
+import { signInGoogle } from "@/actions/auth";
 import { cn } from "@/lib/utils";
 
 export default function GoogleSigninButton({ className, disabled, ...props }) {
@@ -13,7 +13,7 @@ export default function GoogleSigninButton({ className, disabled, ...props }) {
         <Button
             onClick={async () => {
                 setPending(true);
-                await signIn("google", { redirectTo: "/playgrounds" });
+                await signInGoogle();
             }}
             className={cn("flex justify-center items-center gap-2", className)}
             disabled={disabled || pending}

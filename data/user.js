@@ -1,14 +1,10 @@
+import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
-import sql from "@/lib/sql";
 
 export async function getUser() {
-    const session = await auth();
+    const session = await auth.api.getSession({
+        headers: await headers()
+    });
 
-    const user = (await sql`
-        SELECT id, name, email, image
-        FROM users
-        WHERE email = ${session?.user?.email || ""};
-    `)[0];
-
-    return user || null;
+    return session?.user || null;
 }

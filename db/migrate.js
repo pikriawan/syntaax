@@ -5,18 +5,9 @@ const sql = postgres(process.env.DATABASE_URL);
 
 async function migrate() {
     await sql`
-        CREATE TABLE IF NOT EXISTS users(
+        CREATE TABLE IF NOT EXISTS playground(
             id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-            name VARCHAR NOT NULL,
-            email VARCHAR UNIQUE NOT NULL,
-            image TEXT
-        );
-    `;
-    
-    await sql`
-        CREATE TABLE IF NOT EXISTS playgrounds(
-            id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-            user_id UUID NOT NULL REFERENCES users(id),
+            user_id TEXT NOT NULL REFERENCES "user"(id),
             name VARCHAR NOT NULL,
             html TEXT,
             css TEXT,
