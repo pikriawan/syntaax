@@ -12,5 +12,5 @@ export async function proxy(req) {
 }
 
 export const config = {
-    matcher: ["/", "/playgrounds"]
+    matcher: ["/playgrounds"]
 };
