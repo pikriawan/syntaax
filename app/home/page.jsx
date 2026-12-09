@@ -4,7 +4,7 @@ import Link from "next/link";
 import SyntaaxIcon from "@/components/icons/syntaax-icon";
 import { getUser } from "@/data/user";
 
-export default async function LandingPage() {
+export default async function HomePage() {
     const user = await getUser();
 
     return (

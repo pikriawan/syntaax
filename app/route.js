@@ -7,6 +7,6 @@ export async function GET() {
     if (user) {
         redirect("/playgrounds");
     } else {
-        redirect("/landing");
+        redirect("/home");
     }
 }
