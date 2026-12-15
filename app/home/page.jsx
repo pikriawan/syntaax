@@ -1,4 +1,4 @@
-import { SiGithub, SiInstagram, SiX } from "@icons-pack/react-simple-icons";
+import { SiGithub } from "@icons-pack/react-simple-icons";
 import { Globe, Smartphone, Zap } from "lucide-react";
 import Link from "next/link";
 import SyntaaxIcon from "@/components/icons/syntaax-icon";
@@ -54,19 +54,10 @@ export default async function HomePage() {
                         <p>Made with modern technology. Enjoy a smooth code editing experience.</p>
                     </div>
                 </section>
-                <footer className="w-full flex flex-col items-center gap-8">
-                    <div className="flex gap-8">
-                        <Link href="https://github.com/pikriawan/syntaax" target="_blank">
-                            <SiGithub size={20} />
-                        </Link>
-                        <Link href="https://instagram.com/pikriawan_" target="_blank">
-                            <SiInstagram size={20} />
-                        </Link>
-                        <Link href="https://x.com/pikriawan_" target="_blank">
-                            <SiX size={20} />
-                        </Link>
-                    </div>
-                    <div>&copy; 2025 Syntaax</div>
+                <footer className="w-full flex flex-col items-center">
+                    <Link href="https://github.com/pikriawan/syntaax" target="_blank">
+                        <SiGithub size={20} />
+                    </Link>
                 </footer>
             </div>
         </div>
