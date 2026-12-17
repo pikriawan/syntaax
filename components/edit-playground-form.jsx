@@ -49,7 +49,7 @@ export default function EditProjectForm({ playground, open, onClose }) {
             }}
         >
             <div className="flex flex-col gap-4">
-                <h2 className="text-2xl font-bold">Edit Playground</h2>
+                <h2 className="text-2xl font-bold">Rename Playground</h2>
                 <form onSubmit={onSubmit} className="flex flex-col gap-4">
                     <div className="flex flex-col gap-2">
                         <input type="hidden" name="id" value={playground.id} />

@@ -23,7 +23,7 @@ export default function PlaygroundOption({ playground, className }) {
                         setOpen(false);
                         setEditOpen(true);
                     }}>
-                        Edit
+                        Rename
                     </OptionButton>
                     <EditPlaygroundForm open={editOpen} onClose={() => setEditOpen(false)} playground={playground} />
                     <div className="w-full h-[0.0625rem] bg-zinc-800" />
