@@ -1,7 +1,6 @@
 import { Inter, Poppins } from "next/font/google";
 import ErudaNoSSR from "@/components/eruda-no-ssr";
 import ToastProvider from "@/components/ui/toast-provider";
-import { inter, poppins } from "@/lib/fonts";
 import "./globals.css";
 
 const inter = Inter({

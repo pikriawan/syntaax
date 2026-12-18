@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getUser } from "@/data/user";
-import { PlaygroundFormSchema } from "@/lib/definitions";
 import sql from "@/lib/sql";
 
 const PlaygroundFormSchema = z.object({
