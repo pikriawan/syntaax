@@ -2,9 +2,18 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { getUser } from "@/data/user";
 import { PlaygroundFormSchema } from "@/lib/definitions";
 import sql from "@/lib/sql";
+
+const PlaygroundFormSchema = z.object({
+    name: z
+        .string()
+        .min(2, { message: "Name must be at least 2 characters long" })
+        .regex(/^[a-zA-Z0-9\s_-]+$/, { message: "Name must not contain special characters" })
+        .trim()
+});
 
 function parseFormData(formData) {
     const rawData = {};

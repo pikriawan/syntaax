@@ -1,7 +1,21 @@
+import { Inter, Poppins } from "next/font/google";
 import ErudaNoSSR from "@/components/eruda-no-ssr";
 import ToastProvider from "@/components/ui/toast-provider";
 import { inter, poppins } from "@/lib/fonts";
 import "./globals.css";
+
+const inter = Inter({
+    subsets: ["latin"],
+    variable: "--font-inter",
+    display: "swap"
+});
+
+const poppins = Poppins({
+    weight: ["500"],
+    subsets: ["latin"],
+    variable: "--font-poppins",
+    display: "swap"
+});
 
 export const metadata = {
     title: "Syntaax",
