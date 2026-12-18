@@ -1,10 +1,10 @@
 "use client";
 
+import { cn } from "cn";
 import { LogOut } from "lucide-react";
 import { useState } from "react";
 import Button from "./ui/button";
 import { signOut } from "@/actions/auth";
-import { cn } from "@/lib/utils";
 
 export default function SignoutButton({ className, disabled, ...props }) {
     const [pending, setPending] = useState(false);

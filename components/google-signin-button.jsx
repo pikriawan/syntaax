@@ -1,10 +1,10 @@
 "use client";
 
+import { cn } from "cn";
 import { useState } from "react";
 import GoogleIcon from "./icons/google-icon";
 import Button from "./ui/button";
 import { signInGoogle } from "@/actions/auth";
-import { cn } from "@/lib/utils";
 
 export default function GoogleSigninButton({ className, disabled, ...props }) {
     const [pending, setPending] = useState(false);

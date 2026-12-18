@@ -1,5 +1,5 @@
+import { cn } from "cn";
 import Modal from "./modal";
-import { cn } from "@/lib/utils";
 
 export default function OptionModal({ children, className, ...props }) {
     return (

@@ -1,8 +1,8 @@
 "use client";
 
+import { cn } from "cn";
 import { createPortal } from "react-dom";
 import useMounted from "@/hooks/use-mounted";
-import { cn } from "@/lib/utils";
 
 export default function Modal({
     children,

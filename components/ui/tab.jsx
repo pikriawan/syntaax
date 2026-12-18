@@ -1,8 +1,8 @@
 "use client";
 
+import { cn } from "cn";
 import Button from "./button";
 import useTab from "@/hooks/use-tab";
-import { cn } from "@/lib/utils";
 
 export default function Tab({
     children,

@@ -1,7 +1,7 @@
 "use client";
 
+import { cn } from "cn";
 import useTab from "@/hooks/use-tab";
-import { cn } from "@/lib/utils";
 
 export default function TabPanel({
     children,
