@@ -5,7 +5,16 @@ import { redirect } from "next/navigation";
 import { getUser } from "@/data/user";
 import { PlaygroundFormSchema } from "@/lib/definitions";
 import sql from "@/lib/sql";
-import { parseFormData } from "@/lib/utils";
+
+function parseFormData(formData) {
+    const rawData = {};
+
+    for (const [key, value] of formData.entries()) {
+        rawData[key] = value;
+    }
+
+    return rawData;
+}
 
 export async function create(formData) {
     const user = await getUser();
