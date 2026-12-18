@@ -1,5 +1,5 @@
+import { cn } from "cn"
 import { X } from "lucide-react";
-import { cn } from "@/lib/utils"
 
 export default function Toast({
     children,
