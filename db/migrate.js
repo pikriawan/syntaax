@@ -4,14 +4,16 @@ require("dotenv").config();
 const sql = postgres(process.env.DATABASE_URL);
 
 async function migrate() {
+    await sql`DROP TABLE IF EXISTS playground`;
+
     await sql`
-        CREATE TABLE IF NOT EXISTS playground(
+        CREATE TABLE playground(
             id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
             user_id TEXT NOT NULL REFERENCES "user"(id),
             name VARCHAR NOT NULL,
-            html TEXT,
-            css TEXT,
-            js TEXT,
+            html BYTEA,
+            css BYTEA,
+            js BYTEA,
             created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
             updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
         );
