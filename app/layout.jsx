@@ -1,6 +1,5 @@
 import { Inter, Poppins } from "next/font/google";
 import ErudaNoSSR from "@/components/eruda-no-ssr";
-import ToastProvider from "@/components/ui/toast-provider";
 import "./globals.css";
 
 const inter = Inter({
@@ -27,11 +26,9 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
     return (
-        <html lang="en" className={`${inter.variable} ${poppins.variable} w-full h-full`}>
-            <body className="w-full h-full bg-zinc-950 text-zinc-50">
-                <ToastProvider>
-                    {children}
-                </ToastProvider>
+        <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
+            <body className="bg-zinc-950 text-zinc-50">
+                {children}
                 {process.env.NODE_ENV === "development" && <ErudaNoSSR />}
             </body>
         </html>
