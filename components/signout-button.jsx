@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import { LogOut } from "lucide-react";
 import { useState } from "react";
-import Button from "./ui/button";
+import { Button } from "./ui/button";
 import { signOut } from "@/actions/auth";
 
 export default function SignoutButton({ className, disabled, ...props }) {

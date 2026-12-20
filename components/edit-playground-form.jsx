@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Button from "./ui/button";
+import { Button, SubmitButton } from "./ui/button";
 import Input from "./ui/input";
 import Modal from "./ui/modal";
-import SubmitButton from "./ui/submit-button";
 import { editMetadata } from "@/actions/playground";
 
 export default function EditProjectForm({ playground, open, onClose }) {

@@ -2,10 +2,9 @@
 
 import { Plus } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import Button from "./ui/button";
+import { Button, SubmitButton } from "./ui/button";
 import Input from "./ui/input";
 import Modal from "./ui/modal";
-import SubmitButton from "./ui/submit-button";
 import { create } from "@/actions/playground";
 
 export default function CreatePlaygroundForm() {

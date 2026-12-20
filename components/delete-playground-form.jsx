@@ -2,9 +2,8 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import Button from "./ui/button";
+import { Button, SubmitButton } from "./ui/button";
 import Modal from "./ui/modal";
-import SubmitButton from "./ui/submit-button";
 import { del } from "@/actions/playground";
 
 export default function DeletePlaygroundForm({ playground, open, onClose }) {

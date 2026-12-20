@@ -1,6 +1,17 @@
 import { cn } from "cn";
+import { useFormStatus } from "react-dom";
 
-export default function Button({
+export function SubmitButton({ children, disabled, ...props }) {
+    const { pending } = useFormStatus();
+
+    return (
+        <Button type="submit" disabled={disabled || pending} {...props}>
+            {children}
+        </Button>
+    );
+}
+
+export function Button({
     children,
     className,
     color,

@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { createContext, useContext, useState } from "react";
-import Button from "./button";
+import { Button } from "./button";
 
 const TabContext = createContext(null);
 

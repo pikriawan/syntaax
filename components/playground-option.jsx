@@ -4,8 +4,7 @@ import { Ellipsis } from "lucide-react";
 import { useState } from "react";
 import DeletePlaygroundForm from "./delete-playground-form";
 import EditPlaygroundForm from "./edit-playground-form";
-import OptionButton from "./ui/option-button";
-import OptionModal from "./ui/option-modal";
+import { OptionButton, OptionModal } from "./ui/option";
 
 export default function PlaygroundOption({ playground, className }) {
     const [open, setOpen] = useState(false);
