@@ -1,4 +1,4 @@
-import GoogleSigninButton from "@/components/google-signin-button";
+import { GoogleSigninButton } from "@/components/google-signin-button";
 import SyntaaxIcon from "@/components/icons/syntaax-icon";
 
 export default function SigninPage() {

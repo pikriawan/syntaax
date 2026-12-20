@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import Modal from "./modal";
+import { Modal } from "./modal";
 
 export function OptionButton({ children, className, ...props }) {
     return (

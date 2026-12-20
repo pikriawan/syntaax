@@ -2,6 +2,4 @@
 
 import dynamic from "next/dynamic";
 
-const ErudaNoSSR = dynamic(() => import("./eruda"), { ssr: false });
-
-export default ErudaNoSSR;
+export const ErudaNoSSR = dynamic(() => import("./eruda").then((mod) => mod.Eruda), { ssr: false });

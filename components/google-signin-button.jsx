@@ -6,7 +6,7 @@ import GoogleIcon from "./icons/google-icon";
 import { Button } from "./ui/button";
 import { signInGoogle } from "@/actions/auth";
 
-export default function GoogleSigninButton({ className, disabled, ...props }) {
+export function GoogleSigninButton({ className, disabled, ...props }) {
     const [pending, setPending] = useState(false);
 
     return (

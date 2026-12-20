@@ -5,7 +5,7 @@ import { html as htmlLang } from "@codemirror/lang-html";
 import { javascript as jsLang } from "@codemirror/lang-javascript";
 import { EditorView } from "@codemirror/view";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import Editor from "./editor";
+import { Editor } from "./editor";
 import SpinnerIcon from "./icons/spinner-icon";
 import { Tab, TabContent, TabPanel } from "./ui/tab";
 

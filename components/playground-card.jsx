@@ -1,5 +1,5 @@
 import Link from "next/link";
-import PlaygroundOption from "./playground-option";
+import { PlaygroundOption } from "./playground-option";
 
 function timeAgo(date) {
     const now = new Date();
@@ -21,7 +21,7 @@ function timeAgo(date) {
     }
 }
 
-export default function PlaygroundCard({ playground }) {
+export function PlaygroundCard({ playground }) {
     return (
         <div className="bg-zinc-950 shadow-[0_0_0_0.0625rem_#27272A_inset] rounded-lg relative hover:bg-zinc-900">
             <Link href={`/playground/${playground.id}/edit`} className="p-4 grid grid-rows[auto_auto] gap-4">

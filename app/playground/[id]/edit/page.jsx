@@ -2,10 +2,10 @@ import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PlaygroundEditor, PlaygroundEditorContent } from "@/components/playground-editor";
-import PlaygroundOption from "@/components/playground-option";
-import PlaygroundRun from "@/components/playground-run";
-import PlaygroundPreview from "@/components/playground-preview";
-import PlaygroundLink from "@/components/playground-link";
+import { PlaygroundOption } from "@/components/playground-option";
+import { PlaygroundRun } from "@/components/playground-run";
+import { PlaygroundPreview } from "@/components/playground-preview";
+import { PlaygroundLink } from "@/components/playground-link";
 import { get } from "@/data/playground";
 
 export async function generateMetadata({ params }) {

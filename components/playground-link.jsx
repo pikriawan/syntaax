@@ -4,7 +4,7 @@ import { SquareArrowOutUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePlaygroundEditor } from "./playground-editor";
 
-export default function PlaygroundLink({ className }) {
+export function PlaygroundLink({ className }) {
     const { playground } = usePlaygroundEditor();
 
     return (

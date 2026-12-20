@@ -3,10 +3,10 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, SubmitButton } from "./ui/button";
-import Modal from "./ui/modal";
+import { Modal } from "./ui/modal";
 import { del } from "@/actions/playground";
 
-export default function DeletePlaygroundForm({ playground, open, onClose }) {
+export function DeletePlaygroundForm({ playground, open, onClose }) {
     const pathname = usePathname();
     const router = useRouter();
     const [pending, setPending] = useState(false);

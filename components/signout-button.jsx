@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Button } from "./ui/button";
 import { signOut } from "@/actions/auth";
 
-export default function SignoutButton({ className, disabled, ...props }) {
+export function SignoutButton({ className, disabled, ...props }) {
     const [pending, setPending] = useState(false);
 
     return (

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import CreatePlaygroundForm from "@/components/create-playground-form";
+import { CreatePlaygroundForm } from "@/components/create-playground-form";
 import SyntaaxIcon from "@/components/icons/syntaax-icon";
-import PlaygroundList from "@/components/playground-list";
-import Profile from "@/components/profile";
+import { PlaygroundList } from "@/components/playground-list";
+import { Profile } from "@/components/profile";
 import { getUser } from "@/data/user";
 
 export default async function PlaygroundsPage() {

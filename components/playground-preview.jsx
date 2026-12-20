@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import { createPortal } from "react-dom";
 import SpinnerIcon from "./icons/spinner-icon";
 import { usePlaygroundEditor } from "./playground-editor";
-import PlaygroundLink from "./playground-link";
+import { PlaygroundLink } from "./playground-link";
 import useMobile from "@/hooks/use-mobile";
 
 function LoadingPlaceholder() {
@@ -18,7 +18,7 @@ function LoadingPlaceholder() {
     );
 }
 
-export default function PlaygroundPreview() {
+export function PlaygroundPreview() {
     const mobile = useMobile();
     const {
         playground,

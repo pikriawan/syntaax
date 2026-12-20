@@ -60,7 +60,7 @@ const setup = [
     syntaxHighlighting(highlightStyle)
 ];
 
-export default function Editor({
+export function Editor({
     className,
     onChange,
     defaultValue = "",

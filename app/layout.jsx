@@ -1,5 +1,5 @@
 import { Inter, Poppins } from "next/font/google";
-import ErudaNoSSR from "@/components/eruda-no-ssr";
+import { ErudaNoSSR } from "@/components/eruda-no-ssr";
 import "./globals.css";
 
 const inter = Inter({

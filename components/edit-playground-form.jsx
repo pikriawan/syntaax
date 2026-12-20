@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button, SubmitButton } from "./ui/button";
-import Input from "./ui/input";
-import Modal from "./ui/modal";
+import { Input } from "./ui/input";
+import { Modal } from "./ui/modal";
 import { editMetadata } from "@/actions/playground";
 
-export default function EditProjectForm({ playground, open, onClose }) {
+export function EditPlaygroundForm({ playground, open, onClose }) {
     const [name, setName] = useState(playground.name);
     const [pending, setPending] = useState(false);
     const [errors, setErrors] = useState(null);

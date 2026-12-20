@@ -5,7 +5,7 @@ import { useEffect, useCallback } from "react";
 import { editFile, updateTimestamp } from "@/actions/playground";
 import { usePlaygroundEditor } from "./playground-editor";
 
-export default function PlaygroundRun() {
+export function PlaygroundRun() {
     const {
         playground,
         fetching,

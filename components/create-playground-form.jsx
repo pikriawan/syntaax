@@ -3,11 +3,11 @@
 import { Plus } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Button, SubmitButton } from "./ui/button";
-import Input from "./ui/input";
-import Modal from "./ui/modal";
+import { Input } from "./ui/input";
+import { Modal } from "./ui/modal";
 import { create } from "@/actions/playground";
 
-export default function CreatePlaygroundForm() {
+export function CreatePlaygroundForm() {
     const [open, setOpen] = useState(false);
     const [name, setName] = useState("");
     const [pending, setPending] = useState(false);

@@ -1,7 +1,7 @@
-import PlaygroundCard from "./playground-card";
+import { PlaygroundCard } from "./playground-card";
 import { list } from "@/data/playground";
 
-export default async function PlaygroundList() {
+export async function PlaygroundList() {
     const playgrounds = await list();
 
     return playgrounds?.length ? (

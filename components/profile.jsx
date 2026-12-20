@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import SignoutButton from "./signout-button";
-import Modal from "./ui/modal";
+import { SignoutButton } from "./signout-button";
+import { Modal } from "./ui/modal";
 
-export default function Profile({ user }) {
+export function Profile({ user }) {
     const [open, setOpen] = useState(false);
 
     return (

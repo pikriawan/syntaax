@@ -4,7 +4,7 @@ import { cn } from "cn";
 import { createPortal } from "react-dom";
 import useMounted from "@/hooks/use-mounted";
 
-export default function Modal({
+export function Modal({
     children,
     className,
     onClose,

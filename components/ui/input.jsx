@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-export default function Input({ id, label, className, ...props }) {
+export function Input({ id, label, className, ...props }) {
     return (
         <div className="flex flex-col gap-2">
             <label htmlFor={id} className="text-sm">{label}</label>
