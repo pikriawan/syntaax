@@ -1,10 +1,37 @@
 "use client";
 
 import { cn } from "cn";
+import { createContext, useContext, useState } from "react";
 import Button from "./button";
-import useTab from "@/hooks/use-tab";
 
-export default function Tab({
+const TabContext = createContext(null);
+
+export function Tab({ children, defaultOpenIndex = 0 }) {
+    const [openIndex, setOpenIndex] = useState(defaultOpenIndex);
+
+    return (
+        <TabContext.Provider value={{ openIndex, setOpenIndex }}>
+            {children}
+        </TabContext.Provider>
+    );
+}
+
+export function TabPanel({
+    children,
+    className,
+    index,
+    ...props
+}) {
+    const { openIndex } = useTab();
+
+    return (
+        <div className={cn(index !== openIndex && "hidden", className)} {...props}>
+            {children}
+        </div>
+    );
+}
+
+export function TabContent({
     children,
     className,
     index,
@@ -23,4 +50,8 @@ export default function Tab({
             {children}
         </Button>
     );
+}
+
+export function useTab() {
+    return useContext(TabContext);
 }

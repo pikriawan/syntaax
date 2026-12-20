@@ -2,11 +2,10 @@
 
 import { cn } from "cn";
 import { X } from "lucide-react";
-import { useContext } from "react";
 import { createPortal } from "react-dom";
 import SpinnerIcon from "./icons/spinner-icon";
+import { usePlaygroundEditor } from "./playground-editor";
 import PlaygroundLink from "./playground-link";
-import PlaygroundEditorContext from "@/contexts/playground-editor-context";
 import useMobile from "@/hooks/use-mobile";
 
 function LoadingPlaceholder() {
@@ -28,7 +27,7 @@ export default function PlaygroundPreview() {
         mobilePreviewOpen,
         setMobilePreviewOpen,
         previewIFrameRef
-    } = useContext(PlaygroundEditorContext);
+    } = usePlaygroundEditor();
 
     if (mobile === null) {
         return;

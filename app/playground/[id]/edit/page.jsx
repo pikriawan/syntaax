@@ -1,8 +1,7 @@
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PlaygroundEditor from "@/components/playground-editor";
-import PlaygroundEditorProvider from "@/components/playground-editor-provider";
+import { PlaygroundEditor, PlaygroundEditorContent } from "@/components/playground-editor";
 import PlaygroundOption from "@/components/playground-option";
 import PlaygroundRun from "@/components/playground-run";
 import PlaygroundPreview from "@/components/playground-preview";
@@ -34,7 +33,7 @@ export default async function PlaygroundPage({ params }) {
 
     return (
         <div className="w-full h-dvh flex flex-col">
-            <PlaygroundEditorProvider playground={playground}>
+            <PlaygroundEditor playground={playground}>
                 <div className="w-full h-14 px-4 flex items-center justify-between gap-4 shadow-[0_-0.0625rem_#27272A_inset]">
                     <div className="grid grid-cols-[auto_auto] items-center gap-4">
                         <Link href="/playgrounds">
@@ -49,11 +48,11 @@ export default async function PlaygroundPage({ params }) {
                     </div>
                 </div>
                 <div className="w-full h-[calc(100%-3.5rem)] md:grid md:grid-rows-1 md:grid-cols-[1fr_auto_1fr]">
-                    <PlaygroundEditor />
+                    <PlaygroundEditorContent />
                     <div className="w-[0.0625rem] h-full hidden bg-zinc-800 md:block" />
                     <PlaygroundPreview />
                 </div>
-            </PlaygroundEditorProvider>
+            </PlaygroundEditor>
         </div>
     );
 }

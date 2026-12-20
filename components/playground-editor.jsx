@@ -4,16 +4,13 @@ import { css as cssLang } from "@codemirror/lang-css";
 import { html as htmlLang } from "@codemirror/lang-html";
 import { javascript as jsLang } from "@codemirror/lang-javascript";
 import { EditorView } from "@codemirror/view";
-import { useCallback, useContext, useRef } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Editor from "./editor";
 import SpinnerIcon from "./icons/spinner-icon";
-import Tab from "./ui/tab";
-import TabPanel from "./ui/tab-panel";
-import TabProvider from "./ui/tab-provider";
-import PlaygroundEditorContext from "@/contexts/playground-editor-context";
+import { Tab, TabContent, TabPanel } from "./ui/tab";
 
 function HTMLEditor({ className }) {
-    const { html, setHtml } = useContext(PlaygroundEditorContext);
+    const { html, setHtml } = usePlaygroundEditor();
     const defaultValueRef = useRef(html);
 
     const onChange = useCallback((value) => {
@@ -41,7 +38,7 @@ function HTMLEditor({ className }) {
 }
 
 function CSSEditor({ className }) {
-    const { css, setCss } = useContext(PlaygroundEditorContext);
+    const { css, setCss } = usePlaygroundEditor();
     const defaultValueRef = useRef(css);
 
     const onChange = useCallback((value) => {
@@ -69,7 +66,7 @@ function CSSEditor({ className }) {
 }
 
 function JSEditor({ className }) {
-    const { js, setJs } = useContext(PlaygroundEditorContext);
+    const { js, setJs } = usePlaygroundEditor();
     const defaultValueRef = useRef(js);
 
     const onChange = useCallback((value) => {
@@ -96,22 +93,79 @@ function JSEditor({ className }) {
     );
 }
 
-export default function PlaygroundEditor() {
-    const { fetching } = useContext(PlaygroundEditorContext);
+const PlaygroundEditorContext = createContext(null);
+
+export function PlaygroundEditor({ playground, children }) {
+    const [fetching, setFetching] = useState(true);
+    const [pushing, setPushing] = useState(false);
+    const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
+    const [html, setHtml] = useState("");
+    const [css, setCss] = useState("");
+    const [js, setJs] = useState("");
+    const previewIFrameRef = useRef(null);
+
+    function reloadPreviewIFrame() {
+        previewIFrameRef.current.contentWindow.location.reload();
+    }
+
+    useEffect(() => {
+        async function fetchFiles() {
+            const responses = await Promise.all([
+                fetch(`/playground/${playground.id}/files/index.html`),
+                fetch(`/playground/${playground.id}/files/style.css`),
+                fetch(`/playground/${playground.id}/files/script.js`)
+            ]);
+
+            const datas = await Promise.all(responses.map((response) => response.text()));
+
+            setHtml(datas[0]);
+            setCss(datas[1]);
+            setJs(datas[2]);
+
+            setFetching(false);
+        }
+
+        fetchFiles();
+    }, [playground.id]);
+
+    return (
+        <PlaygroundEditorContext.Provider value={{
+            playground,
+            fetching,
+            pushing,
+            setPushing,
+            mobilePreviewOpen,
+            setMobilePreviewOpen,
+            html,
+            setHtml,
+            css,
+            setCss,
+            js,
+            setJs,
+            previewIFrameRef,
+            reloadPreviewIFrame
+        }}>
+            {children}
+        </PlaygroundEditorContext.Provider>
+    );
+}
+
+export function PlaygroundEditorContent() {
+    const { fetching } = usePlaygroundEditor();
 
     return (
         <div className="grid grid-rows-[auto_1fr] grid-cols-1 h-full">
-            <TabProvider>
+            <Tab>
                 <div className="p-4 shadow-[0_-0.0625rem_#27272A_inset] w-full flex gap-4">
-                    <Tab className="w-full" index={0}>
+                    <TabContent className="w-full" index={0}>
                         HTML
-                    </Tab>
-                    <Tab className="w-full" index={1}>
+                    </TabContent>
+                    <TabContent className="w-full" index={1}>
                         CSS
-                    </Tab>
-                    <Tab className="w-full" index={2}>
+                    </TabContent>
+                    <TabContent className="w-full" index={2}>
                         JS
-                    </Tab>
+                    </TabContent>
                 </div>
                 <div className="w-full overflow-y-auto">
                     {fetching ? (
@@ -132,7 +186,11 @@ export default function PlaygroundEditor() {
                         </>
                     )}
                 </div>
-            </TabProvider>
+            </Tab>
         </div>
     );
+}
+
+export function usePlaygroundEditor() {
+    return useContext(PlaygroundEditorContext);
 }

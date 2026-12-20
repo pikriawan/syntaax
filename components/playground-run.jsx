@@ -1,9 +1,9 @@
 "use client";
 
 import { Play } from "lucide-react";
-import { useContext, useEffect, useCallback } from "react";
+import { useEffect, useCallback } from "react";
 import { editFile, updateTimestamp } from "@/actions/playground";
-import PlaygroundEditorContext from "@/contexts/playground-editor-context";
+import { usePlaygroundEditor } from "./playground-editor";
 
 export default function PlaygroundRun() {
     const {
@@ -17,7 +17,7 @@ export default function PlaygroundRun() {
         js,
         previewIFrameRef,
         reloadPreviewIFrame
-    } = useContext(PlaygroundEditorContext);
+    } = usePlaygroundEditor();
 
     const run = useCallback(async () => {
         setMobilePreviewOpen(true);
