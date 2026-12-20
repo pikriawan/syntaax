@@ -8,10 +8,6 @@ import PlaygroundPreview from "@/components/playground-preview";
 import PlaygroundLink from "@/components/playground-link";
 import { get } from "@/data/playground";
 
-export const viewport = {
-    interactiveWidget: "overlays-content"
-};
-
 export async function generateMetadata({ params }) {
     const id = (await params).id;
     const playground = await get(id);
@@ -50,7 +46,7 @@ export default async function PlaygroundPage({ params }) {
     }
 
     return (
-        <div className="w-full h-full flex flex-col">
+        <div className="w-full h-dvh flex flex-col">
             <PlaygroundEditorProvider playground={playground}>
                 <div className="w-full h-14 px-4 flex items-center justify-between gap-4 shadow-[0_-0.0625rem_#27272A_inset]">
                     <div className="grid grid-cols-[auto_auto] items-center gap-4">

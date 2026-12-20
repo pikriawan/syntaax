@@ -9,8 +9,8 @@ export default async function PlaygroundsPage() {
     const user = await getUser();
 
     return (
-        <div className="w-full h-full">
-            <div className="w-full h-14 px-4 flex justify-between items-center shadow-[0_-0.0625rem_#27272A_inset]">
+        <div className="w-full">
+            <div className="w-full sticky top-0 z-10 bg-zinc-950 h-14 px-4 flex justify-between items-center shadow-[0_-0.0625rem_#27272A_inset]">
                 <Link href="/" className="flex items-center gap-2">
                     <SyntaaxIcon width={14} height={14} />
                     <span className="font-['Poppins'] font-medium text-lg">syntaax</span>
@@ -20,8 +20,8 @@ export default async function PlaygroundsPage() {
                     <Profile user={user} />
                 </div>
             </div>
-            <div className="w-full h-[calc(100%-3.5rem)] flex">
-                <main className="w-full h-full overflow-y-auto">
+            <div className="w-full flex">
+                <main className="w-full">
                     <div className="px-4 py-6 flex flex-col items-start gap-4">
                         <h1 className="text-3xl font-bold">Playgrounds</h1>
                         <PlaygroundList />
