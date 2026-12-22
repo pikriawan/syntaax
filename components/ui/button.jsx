@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "cn";
 import { useFormStatus } from "react-dom";
 
