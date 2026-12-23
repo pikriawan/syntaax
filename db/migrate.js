@@ -9,10 +9,9 @@ async function migrate() {
 
     await sql`
         CREATE TABLE playground(
-            id INT GENERATED ALWAYS AS IDENTITY,
+            id UUID DEFAULT gen_random_uuid(),
             user_id TEXT NOT NULL,
-            playground_id TEXT NOT NULL,
-            name VARCHAR(255) NOT NULL,
+            name VARCHAR NOT NULL,
             created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
             updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY(id),
@@ -25,15 +24,20 @@ async function migrate() {
     await sql`
         CREATE TABLE file(
             id INT GENERATED ALWAYS AS IDENTITY,
-            playground_id INT NOT NULL,
-            path VARCHAR(255) NOT NULL,
+            playground_id UUID NOT NULL,
+            parent_id INT,
+            type VARCHAR NOT NULL,
+            name VARCHAR NOT NULL,
             content BYTEA,
             created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
             updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY(id),
             CONSTRAINT fk_playground
                 FOREIGN KEY(playground_id)
-                REFERENCES playground(id)
+                REFERENCES playground(id),
+            CONSTRAINT fk_parent
+                FOREIGN KEY(parent_id)
+                REFERENCES file(id)
         );
     `;
 
