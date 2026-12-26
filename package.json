@@ -5,39 +5,19 @@
     "scripts": {
         "dev": "next dev",
         "build": "next build",
-        "start": "next start",
-        "lint": "next lint",
-        "migrate": "node db/migrate.js"
+        "start": "next start"
     },
     "dependencies": {
-        "@codemirror/autocomplete": "^6.20.0",
-        "@codemirror/commands": "^6.10.1",
-        "@codemirror/lang-css": "^6.3.1",
-        "@codemirror/lang-html": "^6.4.11",
-        "@codemirror/lang-javascript": "^6.2.4",
-        "@codemirror/language": "^6.12.1",
-        "@codemirror/view": "6.27",
-        "@icons-pack/react-simple-icons": "^13.8.0",
-        "@lezer/highlight": "^1.2.3",
-        "better-auth": "^1.7.16",
-        "dotenv": "^17.3.1",
-        "lucide-react": "^0.562.0",
-        "mime": "^4.1.0",
-        "next": "^16.1.1",
-        "next-auth": "^5.0.0-beta.30",
-        "pg": "^8.23.1",
-        "postgres": "^3.4.9",
-        "react": "^19.2.3",
-        "react-dom": "^19.2.3",
-        "zod": "^4.2.1"
+        "lucide-react": "^1.96.0",
+        "next": "^16.5.3",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1"
     },
     "devDependencies": {
-        "@tailwindcss/postcss": "^4.1.18",
+        "@tailwindcss/postcss": "^4.3.5",
         "cn": "^0.5.2",
         "eruda": "^3.4.3",
-        "eslint": "^10.0.0",
-        "eslint-config-next": "^0.2.4",
-        "postcss": "^8.5.6",
-        "tailwindcss": "^4.1.18"
+        "postcss": "^8.5.35",
+        "tailwindcss": "^4.3.5"
     }
 }
